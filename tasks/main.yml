@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2023 Julian-Samuel Gebühr
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+- name: Perform CryptPad installation tasks
+  when: cryptpad_enabled | bool
+  tags:
+    - setup-all
+    - setup-cryptpad
+    - install-all
+    - install-cryptpad
+  block:
+    - name: Validate CryptPad configuration
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
+    - name: Install CryptPad
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
+
+- name: Perform CryptPad installation link retrieval tasks
+  when: cryptpad_enabled | bool
+  tags:
+    - get-installation-url-cryptpad
+  block:
+    - name: Extract URL for CryptPad installation
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/get_installation_url.yml"
+
+- name: Perform CryptPad uninstallation tasks
+  when: not cryptpad_enabled | bool
+  tags:
+    - setup-all
+    - setup-cryptpad
+  block:
+    - name: Uninstall CryptPad
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"
